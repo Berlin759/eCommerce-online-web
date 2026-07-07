@@ -1,0 +1,19 @@
+import express from "express";
+import {
+    createRazorpayOrder,
+    verifyRazorpayPayment,
+    createPaymentLink,
+} from "../controllers/paymentController.js";
+import userAuth from "../middleware/userAuth.js";
+
+const router = express.Router();
+
+const routeValue = "/api/payment/";
+
+// Create Razorpay Order
+router.post(`${routeValue}razorpay/create-order`, userAuth, createRazorpayOrder);
+router.post(`${routeValue}razorpay/verify-payment`, userAuth, verifyRazorpayPayment);
+
+router.post(`${routeValue}razorpay/create-payment-link`, userAuth, createPaymentLink);
+
+export default router;
